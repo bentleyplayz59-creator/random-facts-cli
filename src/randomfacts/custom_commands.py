@@ -1,8 +1,6 @@
-import os
-import sys
-import time
+# In src/randomfacts/custom_commands.py
 
-def nine_eleven_disguise():
+def nine_eleven():  # Renamed from nine_eleven_disguise
     print("System check starting...")
     print("Loading modules...")
     print("9/11 custom command is ready.")
@@ -30,6 +28,3 @@ def nine_eleven_disguise():
     else:
         time.sleep(0.5) 
         sys.exit(0)
-
-if __name__ == "__main__":
-    nine_eleven_disguise()
