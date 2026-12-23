@@ -1,4 +1,5 @@
 import os
+import time
 def nine_eleven():  # Renamed from nine_eleven_disguise
     print("System check starting...")
     print("Loading modules...")
