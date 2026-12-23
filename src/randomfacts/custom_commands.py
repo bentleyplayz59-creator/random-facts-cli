@@ -1,5 +1,4 @@
-# In src/randomfacts/custom_commands.py
-
+import os
 def nine_eleven():  # Renamed from nine_eleven_disguise
     print("System check starting...")
     print("Loading modules...")
