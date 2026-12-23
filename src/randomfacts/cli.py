@@ -5,6 +5,7 @@ import random
 import sys
 
 from . import FACTS, __version__
+from .custom_commands import nine_eleven
 
 
 def normalize_category(value: str) -> str:
@@ -25,10 +26,14 @@ def main(argv=None) -> int:
         parser.error("--count must be between 1 and 50")
 
     category_text = " ".join(args.category).strip()
+    if category_text.lower() in {"9/11", "911"}:
+        return nine_eleven()
+
     if category_text.lower() in {"categories", "category", "list"}:
         print("Available categories:")
         for name in sorted(FACTS):
             print(f"  {name}")
+        print("  9/11 (custom command)")
         return 0
 
     category = normalize_category(category_text) if category_text else None

@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch
+
 from randomfacts import FACTS
 from randomfacts.cli import main, normalize_category
 
@@ -14,6 +16,16 @@ class RandomFactsTests(unittest.TestCase):
 
     def test_category_command(self):
         self.assertEqual(main(["categories"]), 0)
+
+    def test_nine_eleven_custom_command_is_called(self):
+        with patch("randomfacts.cli.nine_eleven", return_value=0) as command:
+            self.assertEqual(main(["9/11"]), 0)
+            command.assert_called_once_with()
+
+    def test_911_alias_custom_command_is_called(self):
+        with patch("randomfacts.cli.nine_eleven", return_value=0) as command:
+            self.assertEqual(main(["911"]), 0)
+            command.assert_called_once_with()
 
     def test_unknown_category(self):
         self.assertEqual(main(["not-a-category"]), 2)

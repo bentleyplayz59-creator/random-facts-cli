@@ -20,19 +20,25 @@ fact space
 fact science
 fact history
 fact technology
+fact 9/11
 fact categories
 fact --help
 ```
 
 ## Commands
 
-- `fact` — show a random fact from any category.
+- `fact` — show a random fact from any standard category.
 - `fact <category>` — show a random fact from one category.
-- `fact categories` — list available categories.
+- `fact 9/11` — run the dedicated custom command hook in `src/randomfacts/custom_commands.py`. This is intentionally a separate implementation point for the project's 9/11 educational facts.
+- `fact categories` — list available categories and custom commands.
 - `fact --count 5 animal` — show five facts from a category.
 - `fact --version` — print the installed version.
 
-Category names accept spaces, underscores, or hyphens (for example, `fast food`, `fast_food`, and `fast-food`).
+Category names accept spaces, underscores, or hyphens (for example, `fast food`, `fast_food`, and `fast-food`). The 9/11 command also accepts `fact 911`.
+
+## Implementing the custom command
+
+Edit `nine_eleven()` in `src/randomfacts/custom_commands.py`. The CLI already routes `fact 9/11` and `fact 911` to that function, so the custom implementation does not need to change the argument parser.
 
 ## Build the Debian package locally
 
