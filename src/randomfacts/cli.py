@@ -2,6 +2,7 @@
 
 import argparse
 import random
+import sys
 
 from . import FACTS, __version__
 from .custom_commands import nine_eleven
@@ -42,8 +43,8 @@ def main(argv=None) -> int:
 
     category = normalize_category(category_text) if category_text else None
     if category and category not in FACTS:
-        print(f"Unknown category: {category_text}", file=__import__("sys").stderr)
-        print("Run 'fact categories' to see available categories.", file=__import__("sys").stderr)
+        print(f"Unknown category: {category_text}", file=sys.stderr)
+        print("Run 'fact categories' to see available categories.", file=sys.stderr)
         return 2
 
     pool = FACTS[category] if category else [
