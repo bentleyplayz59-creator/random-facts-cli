@@ -25,9 +25,8 @@ jobs:
           python3 --version
           dpkg-deb --version
 
-      - name: Run tests
-        run: |
-          PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Run unit tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
 
       - name: Build .deb
         run: |
@@ -35,6 +34,30 @@ jobs:
           ./scripts/build-deb.sh
           dpkg-deb --info dist/random-facts-cli_1.0.0_all.deb
           dpkg-deb --contents dist/random-facts-cli_1.0.0_all.deb
+
+      - name: Install and smoke-test the built package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ./dist/random-facts-cli_1.0.0_all.deb
+          fact --version
+          fact --help
+          fact
+          fact animal
+          fact fast-food
+          fact space
+          fact science
+          fact history
+          fact technology
+          fact categories
+          fact --count 5 animal
+          fact 9/11
+          fact 911
+          if fact bogus; then
+            echo "Expected unknown category to fail, but it succeeded."
+            exit 1
+          fi
+          sudo apt-get remove -y random-facts-cli
+          test ! -e /usr/bin/fact
 
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
