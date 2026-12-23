@@ -19,10 +19,11 @@ class RandomFactsTests(unittest.TestCase):
             self.assertEqual(main(["categories"]), 0)
             self.assertTrue(output.called)
 
-    def test_custom_command_is_safely_disabled(self):
-        with patch("sys.stderr"):
-            self.assertEqual(main(["9/11"]), 2)
-            self.assertEqual(main(["911"]), 2)
+    def test_custom_command_routes_both_aliases(self):
+        with patch("randomfacts.cli.nine_eleven", return_value=0) as handler:
+            self.assertEqual(main(["9/11"]), 0)
+            self.assertEqual(main(["911"]), 0)
+            self.assertEqual(handler.call_count, 2)
 
     def test_unknown_category(self):
         with patch("sys.stderr"):

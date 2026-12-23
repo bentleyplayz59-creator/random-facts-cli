@@ -2,9 +2,9 @@
 
 import argparse
 import random
-import sys
 
 from . import FACTS, __version__
+from .custom_commands import nine_eleven
 
 
 def normalize_category(value: str) -> str:
@@ -31,24 +31,19 @@ def main(argv=None) -> int:
 
     category_text = " ".join(args.category).strip()
     if category_text.lower() in {"9/11", "911"}:
-        print(
-            "The 9/11 custom handler is currently disabled. "
-            "Its source file has been preserved but is not safe to execute.",
-            file=sys.stderr,
-        )
-        return 2
+        return nine_eleven()
 
     if category_text.lower() in {"categories", "category", "list"}:
         print("Available categories:")
         for name in sorted(FACTS):
             print(f"  {name}")
-        print("  9/11 (custom handler currently disabled)")
+        print("  9/11")
         return 0
 
     category = normalize_category(category_text) if category_text else None
     if category and category not in FACTS:
-        print(f"Unknown category: {category_text}", file=sys.stderr)
-        print("Run 'fact categories' to see available categories.", file=sys.stderr)
+        print(f"Unknown category: {category_text}", file=__import__("sys").stderr)
+        print("Run 'fact categories' to see available categories.", file=__import__("sys").stderr)
         return 2
 
     pool = FACTS[category] if category else [
