@@ -1,0 +1,45 @@
+name: Build Debian package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify Ubuntu environment
+        run: |
+          . /etc/os-release
+          echo "OS: $PRETTY_NAME"
+          echo "Architecture: $(dpkg --print-architecture)"
+          python3 --version
+          dpkg-deb --version
+
+      - name: Run tests
+        run: |
+          PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+      - name: Build .deb
+        run: |
+          chmod +x scripts/build-deb.sh
+          ./scripts/build-deb.sh
+          dpkg-deb --info dist/random-facts-cli_1.0.0_all.deb
+          dpkg-deb --contents dist/random-facts-cli_1.0.0_all.deb
+
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: random-facts-cli-deb
+          path: dist/*.deb
+          if-no-files-found: error
+          retention-days: 30

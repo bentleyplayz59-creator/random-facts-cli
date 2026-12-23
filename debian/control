@@ -1,0 +1,10 @@
+Package: random-facts-cli
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.12)
+Maintainer: Bentley Playz <bentleyplayzadmin@gmail.com>
+Description: Offline random facts for the Linux command line
+ Browse random facts about animals, fast food, space, science, history,
+ and technology from a simple terminal command.
