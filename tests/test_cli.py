@@ -14,21 +14,29 @@ class RandomFactsTests(unittest.TestCase):
         self.assertEqual(normalize_category("Fast Food"), "fast-food")
         self.assertEqual(normalize_category("fast_food"), "fast-food")
 
-    def test_category_command(self):
-        self.assertEqual(main(["categories"]), 0)
+    def test_categories_command(self):
+        with patch("builtins.print") as output:
+            self.assertEqual(main(["categories"]), 0)
+            self.assertTrue(output.called)
 
-    def test_nine_eleven_custom_command_is_called(self):
-        with patch("randomfacts.cli.nine_eleven", return_value=0) as command:
-            self.assertEqual(main(["9/11"]), 0)
-            command.assert_called_once_with()
-
-    def test_911_alias_custom_command_is_called(self):
-        with patch("randomfacts.cli.nine_eleven", return_value=0) as command:
-            self.assertEqual(main(["911"]), 0)
-            command.assert_called_once_with()
+    def test_custom_command_is_safely_disabled(self):
+        with patch("sys.stderr"):
+            self.assertEqual(main(["9/11"]), 2)
+            self.assertEqual(main(["911"]), 2)
 
     def test_unknown_category(self):
-        self.assertEqual(main(["not-a-category"]), 2)
+        with patch("sys.stderr"):
+            self.assertEqual(main(["not-a-category"]), 2)
+
+    def test_invalid_count(self):
+        with patch("argparse.ArgumentParser.error", side_effect=ValueError):
+            with self.assertRaises(ValueError):
+                main(["--count", "0", "animal"])
+
+    def test_valid_fact_command(self):
+        with patch("builtins.print") as output:
+            self.assertEqual(main(["animal"]), 0)
+            output.assert_called_once()
 
 
 if __name__ == "__main__":

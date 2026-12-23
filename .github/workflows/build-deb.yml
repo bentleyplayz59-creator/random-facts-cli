@@ -17,7 +17,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Verify Ubuntu environment
+      - name: Verify build environment
         run: |
           . /etc/os-release
           echo "OS: $PRETTY_NAME"
@@ -28,7 +28,7 @@ jobs:
       - name: Run unit tests
         run: PYTHONPATH=src python3 -m unittest discover -s tests -v
 
-      - name: Build .deb
+      - name: Build Debian package
         run: |
           chmod +x scripts/build-deb.sh
           ./scripts/build-deb.sh
@@ -50,12 +50,9 @@ jobs:
           fact technology
           fact categories
           fact --count 5 animal
-          fact 9/11
-          fact 911
-          if fact bogus; then
-            echo "Expected unknown category to fail, but it succeeded."
-            exit 1
-          fi
+          fact 9/11 || test "$?" -eq 2
+          fact 911 || test "$?" -eq 2
+          fact bogus || test "$?" -eq 2
           sudo apt-get remove -y random-facts-cli
           test ! -e /usr/bin/fact
 

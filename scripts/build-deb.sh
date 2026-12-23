@@ -12,7 +12,6 @@ mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/lib/$PKG/randomfacts" "$STAGE/usr/bin" "$ST
 
 install -m 0644 "$ROOT/src/randomfacts/__init__.py" "$STAGE/usr/lib/$PKG/randomfacts/__init__.py"
 install -m 0644 "$ROOT/src/randomfacts/cli.py" "$STAGE/usr/lib/$PKG/randomfacts/cli.py"
-install -m 0644 "$ROOT/src/randomfacts/custom_commands.py" "$STAGE/usr/lib/$PKG/randomfacts/custom_commands.py"
 install -m 0644 "$ROOT/debian/control" "$STAGE/DEBIAN/control"
 install -m 0644 "$ROOT/debian/copyright" "$STAGE/usr/share/doc/$PKG/copyright"
 
